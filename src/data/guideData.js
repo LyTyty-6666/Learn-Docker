@@ -314,4 +314,40 @@ CMD ["nginx", "-g", "daemon off;"]`,
       },
     ],
   },
+  {
+    id: 'ch-docker-connection-and-build',
+    title: '9. Connecting to Docker & Building Images',
+    badge: 'Setup & Build',
+    summary: 'How your CLI connects to the Docker Engine daemon (Docker Desktop, docker.sock, Windows pipe) and how to build & run a Dockerfile.',
+    content: [
+      {
+        heading: 'How Docker CLI Connects to the Docker Daemon',
+        text: 'Docker uses a client-server architecture. When you run any `docker` command in your terminal, the Docker CLI client sends API requests to the background Docker Engine daemon (`dockerd`):\n• Windows (Docker Desktop): `npipe:////./pipe/dockerDesktopLinuxEngine`\n• macOS / Linux: `unix:///var/run/docker.sock`\n\nVerify your connection anytime with:',
+        codeSnippet: `docker version
+docker info
+docker context ls`,
+        callout: 'Browser web apps (like this simulator) cannot open local OS sockets directly for security, so DockMaster simulates Docker in-memory. Run the commands above in your own terminal to verify your real local Docker Engine.',
+      },
+      {
+        heading: 'Fixing "Cannot Connect to Docker Daemon" Errors',
+        text: 'If `docker info` reports `failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine` or `Cannot connect to the Docker daemon at unix:///var/run/docker.sock`:\n1. Windows / macOS: Launch Docker Desktop and wait until the bottom-left engine indicator turns green (Running).\n2. Linux: Start the service with `sudo systemctl start docker` and grant access via `sudo usermod -aG docker $USER` (then log out and back in).',
+      },
+      {
+        heading: 'Building Your Image from a Dockerfile',
+        text: 'Once connected to Docker Engine, navigate to the folder containing your `Dockerfile` and `.dockerignore`, then build and run the image:',
+        codeSnippet: `docker build -t learn-docker .
+docker run -d -p 8080:80 --name learn-docker-web learn-docker`,
+        callout: 'The trailing dot (.) tells Docker to use the current directory as the build context, excluding files listed in .dockerignore.',
+      },
+      {
+        heading: 'One-Command Build & Run with Docker Compose',
+        text: 'With `docker-compose.yml` in your project root, you can build and start production or live-reload development containers cleanly:',
+        codeSnippet: `# Production build & serve on http://localhost:8080
+docker compose up -d --build
+
+# Live dev server with bind-mounted source on http://localhost:3000
+docker compose --profile dev up --build`,
+      },
+    ],
+  },
 ];

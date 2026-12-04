@@ -97,7 +97,7 @@ export default function LearningGuide({ onExecuteCommand }) {
                   <Text style={styles.codeSnippetText} selectable={true}>
                     {sec.codeSnippet}
                   </Text>
-                  {sec.codeSnippet.startsWith('docker run') && (
+                  {(sec.codeSnippet.startsWith('docker run') || sec.codeSnippet.startsWith('docker build')) && (
                     <TouchableOpacity
                       style={styles.snippetRunBtn}
                       onPress={() => {

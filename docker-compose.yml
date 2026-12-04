@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      target: runtime
+    image: learn-docker:latest
+    container_name: learn-docker-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  dev:
+    build:
+      context: .
+      target: dev
+    image: learn-docker:dev
+    container_name: learn-docker-dev
+    profiles: ["dev"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
